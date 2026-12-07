@@ -111,3 +111,113 @@
             alert('Thank you for contacting! Your message has been received.');
             contactForm.reset();
         });
+
+/* =====================================================
+   TAMBAHAN: fitur tampilan modern
+   (kode di atas tidak diubah)
+   ===================================================== */
+
+// 1) Tutup menu mobile setelah link diklik
+(function () {
+    const collapseEl = document.getElementById('navbarNav');
+    if (!collapseEl || typeof bootstrap === 'undefined') return;
+    collapseEl.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (collapseEl.classList.contains('show')) {
+                bootstrap.Collapse.getOrCreateInstance(collapseEl).hide();
+            }
+        });
+    });
+})();
+
+// 2) Menu aktif mengikuti posisi scroll
+(function () {
+    const links = document.querySelectorAll('.navbar-nav .nav-link');
+    const sections = [...links]
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+    if (!('IntersectionObserver' in window)) return;
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+            }
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(sec => spy.observe(sec));
+})();
+
+// 3) Persentase di samping nama skill
+document.querySelectorAll('#skills .skill-card').forEach(card => {
+    const percent = card.style.getPropertyValue('--skill-percent').trim();
+    const name = card.querySelector('.skill-name');
+    if (percent && name) {
+        const span = document.createElement('span');
+        span.className = 'skill-percent';
+        span.textContent = percent;
+        name.appendChild(span);
+    }
+});
+
+// 4) Filter awal Portfolio sesuai tab yang aktif
+(function () {
+    const activeBtn = document.querySelector('#portfolio .portfolio-nav button.active');
+    if (activeBtn) activeBtn.click();
+})();
+
+// 5) Animasi muncul saat scroll
+(function () {
+    const targets = document.querySelectorAll(
+        '.section-title, #about .profile-card, #about .education-tabs, .skill-card, ' +
+        '.service-cards .card, .portfolio-nav, .desain-nav, .gallery-item, .contact-wrapper'
+    );
+    targets.forEach(el => el.classList.add('reveal'));
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('in'));
+        return;
+    }
+    const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    targets.forEach(el => io.observe(el));
+})();
+
+// 6) Lightbox: klik gambar galeri untuk memperbesar
+(function () {
+    const box = document.getElementById('lightbox');
+    if (!box) return;
+    const img = box.querySelector('img');
+    const caption = box.querySelector('.lightbox-caption');
+    const closeBtn = box.querySelector('.lightbox-close');
+
+    function open(item) {
+        const src = item.querySelector('img');
+        const title = item.querySelector('.gallery-item-overlay');
+        img.src = src.currentSrc || src.src;
+        img.alt = src.alt;
+        caption.textContent = title ? title.textContent : '';
+        box.hidden = false;
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+    function close() {
+        box.hidden = true;
+        img.src = '';
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('#portfolio .gallery-item, #desain .gallery-item').forEach(item => {
+        item.addEventListener('click', () => open(item));
+        item.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }
+        });
+    });
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', e => { if (e.target === box) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+})();

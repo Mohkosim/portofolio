@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Portofolio Moh. Kosim - Frontend Developer & Graphic Designer" />
+    <meta name="theme-color" content="#0a1020" />
     <title>TechDesain - Portfolio</title>
     <!-- Bootstrap CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -11,15 +13,16 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="./style/style.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
 
     <!-- Header -->
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark px-5">
-            <a class="navbar-brand d-flex align-items-center gap-3 ps-5" href="#">
-                <img src="./img/Techdesain 2.png" alt="TechDesain" class="logo-img ps-5">
+        <nav class="navbar navbar-expand-lg navbar-dark container-xl">
+            <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+                <img src="./img/Techdesain 2.png" alt="TechDesain" class="logo-img">
                 <span class="brand-text">TechDesain</span>
             </a>
 
@@ -35,6 +38,7 @@
                     <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
                     <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
                     <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#desain">Desain</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -101,6 +105,8 @@
                         aria-selected="true" aria-controls="qualPanel">Pendidikan</a>
                     <a class="px-3 py-2" role="tab" id="edu-course-tab" data-tab="course" tabindex="-1"
                         aria-selected="false" aria-controls="coursePanel">Pengalaman</a>
+                    <a class="px-3 py-2" role="tab" id="edu-lomba-tab" data-tab="lomba" tabindex="-1"
+                        aria-selected="false" aria-controls="lombaPanel">Lomba</a>
                     <a class="px-3 py-2" role="tab" id="edu-exp-tab" data-tab="exp" tabindex="-1" aria-selected="false"
                         aria-controls="expPanel">Organisasi</a>
                     <a class="px-3 py-2" role="tab" id="edu-details-tab" data-tab="details" tabindex="-1"
@@ -190,6 +196,30 @@
                                 guru dan siswa.</li>
                             <li><strong>Tahun:</strong> 2022 - 2023</li>
                         </ul>
+                    </div>
+
+                    <div id="lombaPanel" role="tabpanel" aria-labelledby="edu-lomba-tab" tabindex="0" hidden>
+                        <!-- ========== PENGALAMAN LOMBA ==========
+                             Ganti teks di dalam [ ... ] dengan data lomba kamu.
+                             Salin satu blok <div class="lomba-item"> ... </div> untuk menambah lomba lain. -->
+                        <div class="lomba-item">
+                            <p><strong>[Nama Lomba]</strong> | [Penyelenggara]</p>
+                            <ul>
+                                <li><strong>Hasil:</strong> [Juara 1 / Juara 2 / Finalis / Peserta]</li>
+                                <li><strong>Bidang:</strong> [Desain Grafis / Web Development / UI-UX]</li>
+                                <li><strong>Deskripsi:</strong> [Ceritakan singkat karya atau peran kamu di lomba ini]</li>
+                                <li><strong>Tahun:</strong> [20xx]</li>
+                            </ul>
+                        </div>
+                        <div class="lomba-item">
+                            <p><strong>[Nama Lomba]</strong> | [Penyelenggara]</p>
+                            <ul>
+                                <li><strong>Hasil:</strong> [Juara 1 / Juara 2 / Finalis / Peserta]</li>
+                                <li><strong>Bidang:</strong> [Desain Grafis / Web Development / UI-UX]</li>
+                                <li><strong>Deskripsi:</strong> [Ceritakan singkat karya atau peran kamu di lomba ini]</li>
+                                <li><strong>Tahun:</strong> [20xx]</li>
+                            </ul>
+                        </div>
                     </div>
 
                     <div id="expPanel" role="tabpanel" aria-labelledby="edu-exp-tab" tabindex="0" hidden>
@@ -355,6 +385,34 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Affinity Studio -->
+            <div class="skill-card" style="--skill-percent: 70%">
+                <div class="skill-icon" aria-hidden="true">
+                    <img src="./img/logo/affinity-studio.svg"
+                        alt="Affinity Studio Icon" style="width: 28px; height: 28px" />
+                </div>
+                <div class="skill-info">
+                    <p class="skill-name">Affinity Studio</p>
+                    <div class="skill-bar-container">
+                        <div class="skill-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canva -->
+            <div class="skill-card" style="--skill-percent: 90%">
+                <div class="skill-icon" aria-hidden="true">
+                    <img src="./img/logo/canva.svg"
+                        alt="Canva Icon" style="width: 28px; height: 28px" />
+                </div>
+                <div class="skill-info">
+                    <p class="skill-name">Canva</p>
+                    <div class="skill-bar-container">
+                        <div class="skill-bar"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -411,6 +469,9 @@
                 Olahraga</button>
             <button type="button" data-category="webdev" aria-pressed="false">Website Management Hotel</button>
             <button type="button" data-category="webperpus" aria-pressed="false">Website Perpustakaan</button>
+            <button type="button" data-category="banner" aria-pressed="false">Banner</button>
+            <button type="button" data-category="poster" aria-pressed="false">Poster</button>
+            <button type="button" data-category="lainnya" aria-pressed="false">Desain Lainnya</button>
         </nav>
         <div class="gallery" aria-live="polite" aria-atomic="true">
             <!-- Web Design Items -->
@@ -441,7 +502,85 @@
             <article class="gallery-item" data-category="webperpus" tabindex="0"
                 aria-label="Mechanical keyboard and mouse setup">
                 <img src="./img/Website sdn 3 taman suruh/Dasboard.png" alt="Mechanical keyboard and mouse on desk" />
-                <div class="gallery-item-overlay">Website PerpustakaaWebsite Management Hotel</div>
+                <div class="gallery-item-overlay">Website Perpustakaan</div>
+            </article>
+            <article class="gallery-item" data-category="webperpus" tabindex="0"
+                aria-label="PC gaming keyboard with LED backlighting">
+                <img src="./img/Website sdn 3 taman suruh/Tambah Buku.png" alt="Gaming keyboard with LED lights" />
+                <div class="gallery-item-overlay">Website Perpustakaan</div>
+            </article>
+            <article class="gallery-item" data-category="webperpus" tabindex="0"
+                aria-label="PC gaming keyboard with LED backlighting">
+                <img src="./img/Website sdn 3 taman suruh/Data Buku.png" alt="Gaming keyboard with LED lights" />
+                <div class="gallery-item-overlay">Website Perpustakaan</div>
+            </article>
+
+            <!-- Hasil Desain (ganti file di img/desain/ dengan karya kamu) -->
+            <article class="gallery-item" data-category="banner" tabindex="0" aria-label="Desain Banner 1">
+                <img src="./img/desain/banner-1.svg" alt="Desain Banner 1" loading="lazy" />
+                <div class="gallery-item-overlay">Desain Banner 1</div>
+            </article>
+            <article class="gallery-item" data-category="banner" tabindex="0" aria-label="Desain Banner 2">
+                <img src="./img/desain/banner-2.svg" alt="Desain Banner 2" loading="lazy" />
+                <div class="gallery-item-overlay">Desain Banner 2</div>
+            </article>
+            <article class="gallery-item is-poster" data-category="poster" tabindex="0" aria-label="Desain Poster 1">
+                <img src="./img/desain/poster-1.svg" alt="Desain Poster 1" loading="lazy" />
+                <div class="gallery-item-overlay">Desain Poster 1</div>
+            </article>
+            <article class="gallery-item is-poster" data-category="poster" tabindex="0" aria-label="Desain Poster 2">
+                <img src="./img/desain/poster-2.svg" alt="Desain Poster 2" loading="lazy" />
+                <div class="gallery-item-overlay">Desain Poster 2</div>
+            </article>
+            <article class="gallery-item" data-category="lainnya" tabindex="0" aria-label="Desain Lainnya 1">
+                <img src="./img/desain/lainnya-1.svg" alt="Desain Lainnya 1" loading="lazy" />
+                <div class="gallery-item-overlay">Desain Lainnya 1</div>
+            </article>
+            <article class="gallery-item" data-category="lainnya" tabindex="0" aria-label="Desain Lainnya 2">
+                <img src="./img/desain/lainnya-2.svg" alt="Desain Lainnya 2" loading="lazy" />
+                <div class="gallery-item-overlay">Desain Lainnya 2</div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Desain Grafis Section -->
+    <section id="desain">
+        <h2 class="section-title">My <span class="highlight">Desain Grafis</span></h2>
+        <nav class="desain-nav" aria-label="Desain categories">
+            <button class="active" type="button" data-category="webdesign" aria-pressed="true">Desain Benner</button>
+            <button type="button" data-category="webdev" aria-pressed="false">Desain Pamflet</button>
+            <button type="button" data-category="webperpus" aria-pressed="false">Website Perpustakaan</button>
+        </nav>
+        <div class="gallery" aria-live="polite" aria-atomic="true">
+            <!-- Desain Banner -->
+            <article class="gallery-item" data-category="webdesign" tabindex="0"
+                aria-label="Web Design workspace computer photo">
+                <img src="./img/website ukm olahraga/Dashboard.png" alt="Workspace with computer and design tools" />
+                <div class="gallery-item-overlay">Website UKM Olahraga</div>
+            </article>
+            <article class="gallery-item" data-category="webdesign" tabindex="0"
+                aria-label="Desktop with dual monitors and coding environment">
+                <img src="./img/website ukm olahraga/Dashboard-1.png" alt="Dual monitor coding setup" />
+                <div class="gallery-item-overlay">Website UKM Olahraga</div>
+            </article>
+
+            <!-- Web Development Items -->
+            <article class="gallery-item" data-category="webdev" tabindex="0"
+                aria-label="Mechanical keyboard and mouse setup">
+                <img src="./img/Website hotel/Dashboard.png" alt="Mechanical keyboard and mouse on desk" />
+                <div class="gallery-item-overlay">Website Management Hotel</div>
+            </article>
+            <article class="gallery-item" data-category="webdev" tabindex="0"
+                aria-label="PC gaming keyboard with LED backlighting">
+                <img src="./img/Website hotel/MyProfile.png" alt="Gaming keyboard with LED lights" />
+                <div class="gallery-item-overlay">Website Management Hotel</div>
+            </article>
+
+            <!-- Website Perpustakaan -->
+            <article class="gallery-item" data-category="webperpus" tabindex="0"
+                aria-label="Mechanical keyboard and mouse setup">
+                <img src="./img/Website sdn 3 taman suruh/Dasboard.png" alt="Mechanical keyboard and mouse on desk" />
+                <div class="gallery-item-overlay">Website Perpustakaan</div>
             </article>
             <article class="gallery-item" data-category="webperpus" tabindex="0"
                 aria-label="PC gaming keyboard with LED backlighting">
@@ -521,6 +660,13 @@
     <footer>
         <p> &copy; 2024 All Rights Reserved by RIEAD.</p>
     </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar" hidden>
+        <button type="button" class="lightbox-close" aria-label="Tutup">&times;</button>
+        <img src="" alt="" />
+        <p class="lightbox-caption"></p>
+    </div>
 
     <!-- Scroll to Top Button -->
     <button id="scrollTopBtn" aria-label="Scroll to top" title="Scroll to top">

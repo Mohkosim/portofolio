@@ -1,223 +1,216 @@
-// Navbar Toggler for Mobile
-        const navbarToggleBtn = document.getElementById('navbarToggleBtn');
-        const navbarNav = document.querySelector('.navbar-nav');
-
-        navbarToggleBtn.addEventListener('click', () => {
-            navbarNav.classList.toggle('show');
-        });
-
-        // Education tabs logic
-        const eduTabs = document.querySelectorAll('#educationTabs a');
-        const eduPanels = document.querySelectorAll('.education-content > div');
-
-        eduTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                // Deactivate all tabs
-                eduTabs.forEach(t => {
-                    t.classList.remove('active');
-                    t.setAttribute('aria-selected', 'false');
-                    t.setAttribute('tabindex', '-1');
-                });
-                // Hide all panel content
-                eduPanels.forEach(panel => panel.hidden = true);
-
-                // Activate clicked tab & panel
-                tab.classList.add('active');
-                tab.setAttribute('aria-selected', 'true');
-                tab.setAttribute('tabindex', '0');
-                const tabId = tab.getAttribute('data-tab');
-                document.getElementById(tabId + 'Panel').hidden = false;
-                document.getElementById(tabId + 'Panel').focus();
-            });
-        });
-
-        // Portfolio filtering
-        const portfolioButtons = document.querySelectorAll('#portfolio .portfolio-nav button');
-        const galleryItems = document.querySelectorAll('#portfolio .gallery-item');
-
-        portfolioButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                portfolioButtons.forEach(btn => {
-                    btn.classList.remove('active');
-                    btn.setAttribute('aria-pressed', 'false');
-                });
-                button.classList.add('active');
-                button.setAttribute('aria-pressed', 'true');
-
-                const category = button.getAttribute('data-category');
-                galleryItems.forEach(item => {
-                    if (item.dataset.category === category) {
-                        item.style.display = '';
-                        item.setAttribute('tabindex', '0');
-                    } else {
-                        item.style.display = 'none';
-                        item.setAttribute('tabindex', '-1');
-                    }
-                });
-            });
-        });
-
-        // Animate skill bars when skills section is scrolled into view
-        const skillBars = document.querySelectorAll('#skills .skill-bar');
-        const skillsSection = document.getElementById('skills');
-
-        function animateSkillBars() {
-            skillBars.forEach(bar => {
-                const percent = getComputedStyle(bar.parentElement).getPropertyValue('--skill-percent');
-                bar.style.width = '0';
-                setTimeout(() => (bar.style.width = percent), 100);
-            });
-        }
-
-        let skillsAnimated = false;
-        window.addEventListener('scroll', () => {
-            const rect = skillsSection.getBoundingClientRect();
-            if (!skillsAnimated && rect.top < window.innerHeight) {
-                animateSkillBars();
-                skillsAnimated = true;
-            }
-        });
-
-        // Scroll to top button
-        const scrollTopBtn = document.getElementById('scrollTopBtn');
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollTopBtn.style.display = 'flex';
-            } else {
-                scrollTopBtn.style.display = 'none';
-            }
-        });
-
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // Contact form submit - basic validation and alert (simulate send)
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', e => {
-            e.preventDefault();
-
-            // Simple validation
-            if (
-                !contactForm.firstName.value.trim() ||
-                !contactForm.lastName.value.trim() ||
-                !contactForm.email.value.trim() ||
-                !contactForm.message.value.trim()
-            ) {
-                alert('Please fill in all required fields.');
-                return;
-            }
-
-            alert('Thank you for contacting! Your message has been received.');
-            contactForm.reset();
-        });
-
-/* =====================================================
-   TAMBAHAN: fitur tampilan modern
-   (kode di atas tidak diubah)
-   ===================================================== */
-
-// 1) Tutup menu mobile setelah link diklik
+/* TechDesain - Portofolio Moh. Kosim */
 (function () {
-    const collapseEl = document.getElementById('navbarNav');
-    if (!collapseEl || typeof bootstrap === 'undefined') return;
-    collapseEl.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            if (collapseEl.classList.contains('show')) {
-                bootstrap.Collapse.getOrCreateInstance(collapseEl).hide();
-            }
+    'use strict';
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasIO = 'IntersectionObserver' in window;
+
+    /* ---------- Mode gelap / terang ---------- */
+    const root = document.documentElement;
+    const themeBtn = $('#themeToggle');
+    const metaTheme = $('meta[name="theme-color"]');
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme(theme, save) {
+        root.setAttribute('data-theme', theme);
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f3f4f8');
+        if (themeBtn) themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+        if (save) {
+            try { localStorage.setItem('theme', theme); } catch (e) { /* abaikan */ }
+        }
+    }
+    applyTheme(root.getAttribute('data-theme') || 'light', false);
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+        });
+    }
+    darkQuery.addEventListener('change', e => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (err) { /* abaikan */ }
+        if (!saved) applyTheme(e.matches ? 'dark' : 'light', false);
+    });
+
+    /* ---------- Navbar mobile ---------- */
+    const header = $('#siteHeader');
+    const burger = $('#navbarToggleBtn');
+
+    function setMenu(open) {
+        header.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', String(open));
+    }
+    burger.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+    $$('.nav-link').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && header.classList.contains('open')) { setMenu(false); burger.focus(); }
+    });
+    document.addEventListener('click', e => {
+        if (header.classList.contains('open') && !header.contains(e.target)) setMenu(false);
+    });
+
+    /* ---------- Menu aktif mengikuti scroll ---------- */
+    const navLinks = $$('.nav-link');
+    if (hasIO) {
+        const spy = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        navLinks.forEach(a => {
+            const target = $(a.getAttribute('href'));
+            if (target) spy.observe(target);
+        });
+    }
+
+    /* ---------- Tab About (mouse + keyboard) ---------- */
+    const tabs = $$('#educationTabs [role="tab"]');
+
+    function selectTab(tab, focus) {
+        tabs.forEach(t => {
+            const on = t === tab;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            const panel = document.getElementById(t.dataset.tab + 'Panel');
+            if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', e => {
+            let next = null;
+            if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+            else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+            else if (e.key === 'Home') next = tabs[0];
+            else if (e.key === 'End') next = tabs[tabs.length - 1];
+            if (next) { e.preventDefault(); selectTab(next, true); }
         });
     });
-})();
 
-// 2) Menu aktif mengikuti posisi scroll
-(function () {
-    const links = document.querySelectorAll('.navbar-nav .nav-link');
-    const sections = [...links]
-        .map(a => document.querySelector(a.getAttribute('href')))
-        .filter(Boolean);
-    if (!('IntersectionObserver' in window)) return;
-    const spy = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+    /* ---------- Filter Portfolio ---------- */
+    const chips = $$('#portfolio .portfolio-nav button');
+    const items = $$('#portfolio .gallery-item');
+
+    function filterGallery(category) {
+        chips.forEach(b => {
+            const on = b.dataset.category === category;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', String(on));
+        });
+        items.forEach(item => {
+            const show = item.dataset.category === category;
+            item.hidden = !show;
+            item.classList.remove('is-entering');
+            if (show) {
+                void item.offsetWidth;
+                item.classList.add('is-entering');
             }
         });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(sec => spy.observe(sec));
-})();
-
-// 3) Persentase di samping nama skill
-document.querySelectorAll('#skills .skill-card').forEach(card => {
-    const percent = card.style.getPropertyValue('--skill-percent').trim();
-    const name = card.querySelector('.skill-name');
-    if (percent && name) {
-        const span = document.createElement('span');
-        span.className = 'skill-percent';
-        span.textContent = percent;
-        name.appendChild(span);
     }
-});
+    chips.forEach(b => b.addEventListener('click', () => filterGallery(b.dataset.category)));
+    const firstChip = $('#portfolio .portfolio-nav button.active') || chips[0];
+    if (firstChip) filterGallery(firstChip.dataset.category);
 
-// 4) Filter awal Portfolio sesuai tab yang aktif
-(function () {
-    const activeBtn = document.querySelector('#portfolio .portfolio-nav button.active');
-    if (activeBtn) activeBtn.click();
-})();
+    /* ---------- Lightbox ---------- */
+    const box = $('#lightbox');
+    const boxImg = $('img', box);
+    const boxCaption = $('.lightbox-caption', box);
+    const boxClose = $('.lightbox-close', box);
+    let lastFocus = null;
 
-// 5) Animasi muncul saat scroll
-(function () {
-    const targets = document.querySelectorAll(
-        '.section-title, #about .profile-card, #about .education-tabs, .skill-card, ' +
-        '.service-cards .card, .portfolio-nav, .desain-nav, .gallery-item, .contact-wrapper'
-    );
-    targets.forEach(el => el.classList.add('reveal'));
-    if (!('IntersectionObserver' in window)) {
-        targets.forEach(el => el.classList.add('in'));
-        return;
-    }
-    const io = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('in');
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12 });
-    targets.forEach(el => io.observe(el));
-})();
-
-// 6) Lightbox: klik gambar galeri untuk memperbesar
-(function () {
-    const box = document.getElementById('lightbox');
-    if (!box) return;
-    const img = box.querySelector('img');
-    const caption = box.querySelector('.lightbox-caption');
-    const closeBtn = box.querySelector('.lightbox-close');
-
-    function open(item) {
-        const src = item.querySelector('img');
-        const title = item.querySelector('.gallery-item-overlay');
-        img.src = src.currentSrc || src.src;
-        img.alt = src.alt;
-        caption.textContent = title ? title.textContent : '';
+    function openBox(item) {
+        const src = $('img', item);
+        const title = $('.gallery-item-overlay', item);
+        lastFocus = item;
+        boxImg.src = src.currentSrc || src.src;
+        boxImg.alt = src.alt;
+        boxCaption.textContent = title ? title.textContent : '';
         box.hidden = false;
         document.body.style.overflow = 'hidden';
-        closeBtn.focus();
+        boxClose.focus();
     }
-    function close() {
+    function closeBox() {
         box.hidden = true;
-        img.src = '';
+        boxImg.removeAttribute('src');
         document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
     }
-
-    document.querySelectorAll('#portfolio .gallery-item, #desain .gallery-item').forEach(item => {
-        item.addEventListener('click', () => open(item));
+    items.forEach(item => {
+        item.addEventListener('click', () => openBox(item));
         item.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(item); }
         });
     });
-    closeBtn.addEventListener('click', close);
-    box.addEventListener('click', e => { if (e.target === box) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+    boxClose.addEventListener('click', closeBox);
+    box.addEventListener('click', e => { if (e.target === box) closeBox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) closeBox(); });
+
+    /* ---------- Tombol Hire Me ---------- */
+    $$('[data-scroll]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = $(btn.dataset.scroll);
+            if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+    });
+
+    /* ---------- Tombol ke atas ---------- */
+    const topBtn = $('#scrollTopBtn');
+    function toggleTopBtn() { topBtn.classList.toggle('show', window.scrollY > 320); }
+    window.addEventListener('scroll', toggleTopBtn, { passive: true });
+    toggleTopBtn();
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+    /* ---------- Form kontak ---------- */
+    const form = $('#contactForm');
+    const status = $('#formStatus');
+    const required = ['firstName', 'lastName', 'email', 'message'].map(id => document.getElementById(id));
+
+    function setStatus(msg, type) {
+        status.textContent = msg;
+        status.className = 'form-status full' + (type ? ' ' + type : '');
+    }
+    required.forEach(field => field.addEventListener('input', () => field.removeAttribute('aria-invalid')));
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        let firstInvalid = null;
+        required.forEach(field => {
+            const bad = !field.value.trim() || !field.checkValidity();
+            field.setAttribute('aria-invalid', String(bad));
+            if (!bad) field.removeAttribute('aria-invalid');
+            if (bad && !firstInvalid) firstInvalid = field;
+        });
+        if (firstInvalid) {
+            setStatus('Please fill in all required fields.', 'error');
+            firstInvalid.focus();
+            return;
+        }
+        setStatus('Thank you for contacting! Your message has been received.', 'success');
+        form.reset();
+    });
+
+    /* ---------- Animasi muncul saat scroll + bar skill ---------- */
+    const revealTargets = $$('.section-title, .profile-card, .education-tabs, .skill-card, .service-cards .card, .portfolio-nav, .contact-wrapper > *');
+    revealTargets.forEach(el => el.classList.add('reveal'));
+
+    if (hasIO && !reduceMotion) {
+        const io = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealTargets.forEach(el => io.observe(el));
+    } else {
+        revealTargets.forEach(el => el.classList.add('in'));
+    }
 })();

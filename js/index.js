@@ -15,7 +15,7 @@
 
     function applyTheme(theme, save) {
         root.setAttribute('data-theme', theme);
-        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f3f4f8');
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050b1f' : '#f3f7ff');
         if (themeBtn) themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
         if (save) {
             try { localStorage.setItem('theme', theme); } catch (e) { /* abaikan */ }
@@ -131,7 +131,7 @@
         lastFocus = item;
         boxImg.src = src.currentSrc || src.src;
         boxImg.alt = src.alt;
-        boxCaption.textContent = title ? title.textContent : '';
+        boxCaption.textContent = title ? title.textContent : (item.dataset.caption || '');
         box.hidden = false;
         document.body.style.overflow = 'hidden';
         boxClose.focus();
@@ -148,6 +148,7 @@
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(item); }
         });
     });
+    $$('.cert-thumb').forEach(btn => btn.addEventListener('click', () => openBox(btn)));
     boxClose.addEventListener('click', closeBox);
     box.addEventListener('click', e => { if (e.target === box) closeBox(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) closeBox(); });
@@ -197,7 +198,7 @@
     });
 
     /* ---------- Animasi muncul saat scroll + bar skill ---------- */
-    const revealTargets = $$('.section-title, .profile-card, .education-tabs, .skill-card, .service-cards .card, .portfolio-nav, .contact-wrapper > *');
+    const revealTargets = $$('.section-title, .skill-group-head, .profile-card, .education-tabs, .skill-card, .service-cards .card, .portfolio-nav, .contact-wrapper > *');
     revealTargets.forEach(el => el.classList.add('reveal'));
 
     if (hasIO && !reduceMotion) {

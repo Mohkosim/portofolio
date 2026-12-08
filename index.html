@@ -5,8 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Portofolio Moh. Kosim - Frontend Developer &amp; Graphic Designer" />
-    <meta name="theme-color" content="#f3f4f8" />
-    <title>TechDesain - Portfolio</title>
+    <meta name="theme-color" content="#f3f7ff" />
+    <link rel="icon" type="image/x-icon" href="./img/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./img/favicon/favicon-512.png" />
+    <link rel="apple-touch-icon" href="./img/favicon/apple-touch-icon.png" />
+    <title>Viscrafia - Portfolio</title>
     <script>
         (function () {
             var t = 'light';
@@ -98,8 +102,7 @@
     <header class="site-header" id="siteHeader">
         <nav class="nav" aria-label="Main navigation">
             <a class="brand" href="#hero">
-                <img class="logo-img" src="./img/Techdesain 2.png" alt="TechDesain" />
-                <span class="brand-text">TechDesain</span>
+                <img class="logo-img" src="./img/Viscrafia.png" alt="TechDesain" />
             </a>
             <ul class="nav-links" id="navbarNav">
                 <li><a class="nav-link active" href="#hero">Home</a></li>
@@ -134,6 +137,8 @@
         <section id="hero">
             <div class="container hero-grid">
                 <div class="intro-text">
+                    <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Open for work &amp;
+                        collaboration</span>
                     <h1><span class="line">Moh.</span> <span class="line">Kosim</span></h1>
                     <h3>And I'm a <span class="highlight">Frontend Developer</span></h3>
                     <p>Dengan keahlian di HTML, CSS, JavaScript, Tailwind, dan Bootstrap. Berpengalaman dalam kerja tim
@@ -167,10 +172,10 @@
             <div class="marquee" aria-hidden="true">
                 <div class="marquee-track">
                     <div class="marquee-group"><span>HTML</span><span>CSS</span><span>Tailwind
-                            CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Affinity
+                            CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Next.js</span><span>Prisma</span><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Affinity
                             Studio</span><span>Canva</span></div>
                     <div class="marquee-group"><span>HTML</span><span>CSS</span><span>Tailwind
-                            CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Affinity
+                            CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Next.js</span><span>Prisma</span><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Affinity
                             Studio</span><span>Canva</span></div>
                 </div>
             </div>
@@ -304,24 +309,64 @@
                             <div id="lombaPanel" role="tabpanel" aria-labelledby="edu-lomba-tab" tabindex="0" hidden>
                                 <div class="tl">
                                     <article class="tl-item">
-                                        <p><strong>[Nama Lomba]</strong> | [Penyelenggara]</p>
+                                        <p><strong>Lomba logo diesnatalis ke-8 Forbimwangi</strong> | Forbimwangi</p>
                                         <ul>
-                                            <li><strong>Hasil:</strong> [Juara 1 / Juara 2 / Finalis / Peserta]</li>
-                                            <li><strong>Bidang:</strong> [Desain Grafis / Web Development / UI-UX]</li>
-                                            <li><strong>Deskripsi:</strong> [Ceritakan singkat karya atau peran kamu di
-                                                lomba ini]</li>
-                                            <li><strong>Tahun:</strong> [20xx]</li>
+                                            <li><strong>Hasil:</strong> Juara 1</li>
+                                            <li><strong>Bidang:</strong> Desain Grafis</li>
+                                            <li><strong>Deskripsi:</strong> Lomba logo diesnatalis ke-8 Forbimwangi</li>
+                                            <li><strong>Tahun:</strong> 2023</li>
                                         </ul>
+                                        <!-- Ganti src dengan sertifikat asli (jpg/png) di folder img/sertifikat/ -->
+                                        <div class="cert-wrap">
+                                            <button type="button" class="cert-thumb"
+                                                data-caption="Sertifikat Desain logo diesnatalis ke-8 Forbimwangi"
+                                                aria-label="Perbesar sertifikat [Nama Lomba]">
+                                                <img src="./img/sertifikat/IMG_20250214_101552.jpg"
+                                                    alt="Sertifikat [Nama Lomba]" loading="lazy" decoding="async" />
+                                            </button>
+                                        </div>
+                                        <p class="media-label">Desain / Karya</p>
+                                        <!-- Tambah desain lain: salin satu <button class="cert-thumb design-thumb"> -->
+                                        <div class="design-grid">
+                                            <button type="button" class="cert-thumb design-thumb"
+                                                data-caption="Desain logo diesnatalis ke-8 Forbimwangi "
+                                                aria-label="Perbesar desain [Nama Lomba] 1">
+                                                <img src="./img/lomba/Moh.Kosim_Logo_DiesForbim8.png"
+                                                    alt="Desain karya lomba [Nama Lomba], gambar 1" loading="lazy"
+                                                    decoding="async" />
+                                            </button>
+                                        </div>
                                     </article>
                                     <article class="tl-item">
-                                        <p><strong>[Nama Lomba]</strong> | [Penyelenggara]</p>
+                                        <p><strong>Lomba Creatifest Bisinfo 2024</strong> | Himpunan Mahasiswa Jurusan
+                                            Bisnis & Informatika</p>
                                         <ul>
-                                            <li><strong>Hasil:</strong> [Juara 1 / Juara 2 / Finalis / Peserta]</li>
-                                            <li><strong>Bidang:</strong> [Desain Grafis / Web Development / UI-UX]</li>
-                                            <li><strong>Deskripsi:</strong> [Ceritakan singkat karya atau peran kamu di
-                                                lomba ini]</li>
-                                            <li><strong>Tahun:</strong> [20xx]</li>
+                                            <li><strong>Hasil:</strong> Juara 3</li>
+                                            <li><strong>Bidang:</strong> Desain Grafis</li>
+                                            <li><strong>Deskripsi:</strong> mendesain maskot untuk lomba Creatifest
+                                                Bisinfo 2024</li>
+                                            <li><strong>Tahun:</strong> 2024</li>
                                         </ul>
+                                        <!-- Ganti src dengan sertifikat asli (jpg/png) di folder img/sertifikat/ -->
+                                        <div class="cert-wrap">
+                                            <button type="button" class="cert-thumb"
+                                                data-caption="Sertifikat Desain Maskot JBI"
+                                                aria-label="Perbesar sertifikat [Nama Lomba]">
+                                                <img src="./img/sertifikat/IMG_20250214_101541.jpg"
+                                                    alt="Sertifikat [Nama Lomba]" loading="lazy" decoding="async" />
+                                            </button>
+                                        </div>
+                                        <p class="media-label">Desain / Karya</p>
+                                        <!-- Tambah desain lain: salin satu <button class="cert-thumb design-thumb"> -->
+                                        <div class="design-grid">
+                                            <button type="button" class="cert-thumb design-thumb"
+                                                data-caption="Desain Maskot JBI"
+                                                aria-label="Perbesar desain [Nama Lomba] 1">
+                                                <img src="./img/lomba/Lomba_maskot_JBI.png"
+                                                    alt="Desain karya lomba [Nama Lomba], gambar 1" loading="lazy"
+                                                    decoding="async" />
+                                            </button>
+                                        </div>
                                     </article>
                                 </div>
                             </div>
@@ -347,43 +392,98 @@
                                 <div class="tl">
                                     <article class="tl-item">
                                         <p><strong>Belajar Back-End Pemula dengan JavaScript</strong></p>
-                                        <ul>
-                                            <li><strong>Link: </strong><a
-                                                    href="https://www.dicoding.com/certificates/MEPJQ721WX3V"
-                                                    rel="noopener noreferrer" target="_blank">Lihat Sertifikat</a></li>
-                                        </ul>
+                                        <div class="cert-wrap">
+                                            <button type="button" class="cert-thumb"
+                                                data-caption="Belajar Back-End Pemula dengan JavaScript"
+                                                aria-label="Perbesar sertifikat Belajar Back-End Pemula dengan JavaScript">
+                                                <img src="./img/sertifikat/sertifikat_course_261_4624553_270525145404_page-0001.jpg"
+                                                    alt="Sertifikat Belajar Back-End Pemula dengan JavaScript"
+                                                    loading="lazy" decoding="async" />
+                                            </button>
+                                            <a class="cert-link"
+                                                href="https://www.dicoding.com/certificates/MEPJQ721WX3V"
+                                                target="_blank" rel="noopener noreferrer"
+                                                aria-label="Buka sertifikat Belajar Back-End Pemula dengan JavaScript di Dicoding"><svg
+                                                    class="i" aria-hidden="true" focusable="false">
+                                                    <use href="#i-arrow-up-right" />
+                                                </svg></a>
+                                        </div>
                                     </article>
                                     <article class="tl-item">
                                         <p><strong>Belajar Pengembangan Web Intermediate</strong></p>
-                                        <ul>
-                                            <li><strong>Link: </strong><a
-                                                    href="https://www.dicoding.com/certificates/6RPNRLDJ8X2M"
-                                                    rel="noopener noreferrer" target="_blank">Lihat Sertifikat</a></li>
-                                        </ul>
+                                        <div class="cert-wrap">
+                                            <button type="button" class="cert-thumb"
+                                                data-caption="Belajar Pengembangan Web Intermediate"
+                                                aria-label="Perbesar sertifikat Belajar Pengembangan Web Intermediate">
+                                                <img src="./img/sertifikat/sertifikat_course_219_4624553_230525163121_page-0001.jpg"
+                                                    alt="Sertifikat Belajar Pengembangan Web Intermediate"
+                                                    loading="lazy" decoding="async" />
+                                            </button>
+                                            <a class="cert-link"
+                                                href="https://www.dicoding.com/certificates/6RPNRLDJ8X2M"
+                                                target="_blank" rel="noopener noreferrer"
+                                                aria-label="Buka sertifikat Belajar Pengembangan Web Intermediate di Dicoding"><svg
+                                                    class="i" aria-hidden="true" focusable="false">
+                                                    <use href="#i-arrow-up-right" />
+                                                </svg></a>
+                                        </div>
                                     </article>
                                     <article class="tl-item">
                                         <p><strong>Belajar Fundamental Front-End Web Development</strong></p>
-                                        <ul>
-                                            <li><strong>Link: </strong><a
-                                                    href="https://www.dicoding.com/certificates/N9ZO9R7JRXG5"
-                                                    rel="noopener noreferrer" target="_blank">Lihat Sertifikat</a></li>
-                                        </ul>
+                                        <div class="cert-wrap">
+                                            <button type="button" class="cert-thumb"
+                                                data-caption="Belajar Fundamental Front-End Web Development"
+                                                aria-label="Perbesar sertifikat Belajar Fundamental Front-End Web Development">
+                                                <img src="./img/sertifikat/sertifikat_course_163_4624553_190425070111_page-0001.jpg"
+                                                    alt="Sertifikat Belajar Fundamental Front-End Web Development"
+                                                    loading="lazy" decoding="async" />
+                                            </button>
+                                            <a class="cert-link"
+                                                href="https://www.dicoding.com/certificates/N9ZO9R7JRXG5"
+                                                target="_blank" rel="noopener noreferrer"
+                                                aria-label="Buka sertifikat Belajar Fundamental Front-End Web Development di Dicoding"><svg
+                                                    class="i" aria-hidden="true" focusable="false">
+                                                    <use href="#i-arrow-up-right" />
+                                                </svg></a>
+                                        </div>
                                     </article>
                                     <article class="tl-item">
                                         <p><strong>Belajar Dasar Pemrograman JavaScript</strong></p>
-                                        <ul>
-                                            <li><strong>Link: </strong><a
-                                                    href="https://www.dicoding.com/certificates/2VX3KV6R3XYQ"
-                                                    rel="noopener noreferrer" target="_blank">Lihat Sertifikat</a></li>
-                                        </ul>
+                                        <div class="cert-wrap">
+                                            <button type="button" class="cert-thumb"
+                                                data-caption="Belajar Dasar Pemrograman JavaScript"
+                                                aria-label="Perbesar sertifikat Belajar Dasar Pemrograman JavaScript">
+                                                <img src="./img/sertifikat/sertifikat_course_256_4624553_070325091811_page-0001.jpg"
+                                                    alt="Sertifikat Belajar Dasar Pemrograman JavaScript" loading="lazy"
+                                                    decoding="async" />
+                                            </button>
+                                            <a class="cert-link"
+                                                href="https://www.dicoding.com/certificates/2VX3KV6R3XYQ"
+                                                target="_blank" rel="noopener noreferrer"
+                                                aria-label="Buka sertifikat Belajar Dasar Pemrograman JavaScript di Dicoding"><svg
+                                                    class="i" aria-hidden="true" focusable="false">
+                                                    <use href="#i-arrow-up-right" />
+                                                </svg></a>
+                                        </div>
                                     </article>
                                     <article class="tl-item">
                                         <p><strong>Belajar Membuat Front-End Web untuk Pemula</strong></p>
-                                        <ul>
-                                            <li><strong>Link: </strong><a
-                                                    href="https://www.dicoding.com/certificates/MEPJQWKR4X3V"
-                                                    rel="noopener noreferrer" target="_blank">Lihat Sertifikat</a></li>
-                                        </ul>
+                                        <div class="cert-wrap">
+                                            <button type="button" class="cert-thumb"
+                                                data-caption="Belajar Membuat Front-End Web untuk Pemula"
+                                                aria-label="Perbesar sertifikat Belajar Membuat Front-End Web untuk Pemula">
+                                                <img src="./img/sertifikat/sertifikat_course_315_4624553_130325215123_page-0001.jpg"
+                                                    alt="Sertifikat Belajar Membuat Front-End Web untuk Pemula"
+                                                    loading="lazy" decoding="async" />
+                                            </button>
+                                            <a class="cert-link"
+                                                href="https://www.dicoding.com/certificates/MEPJQWKR4X3V"
+                                                target="_blank" rel="noopener noreferrer"
+                                                aria-label="Buka sertifikat Belajar Membuat Front-End Web untuk Pemula di Dicoding"><svg
+                                                    class="i" aria-hidden="true" focusable="false">
+                                                    <use href="#i-arrow-up-right" />
+                                                </svg></a>
+                                        </div>
                                     </article>
                                 </div>
                             </div>
@@ -396,140 +496,198 @@
         <section id="skills">
             <div class="container">
                 <h2 class="section-title">My <span class="highlight">Skills</span></h2>
-                <div class="skill-list">
-                    <div class="skill-card wide" style="--skill-percent: 90%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                                    alt="HTML5 Icon" width="28" height="28" loading="lazy" /></div><span
-                                class="skill-percent">90%</span>
+                <div class="skill-group">
+                    <div class="skill-group-head">
+                        <span class="skill-group-icon" aria-hidden="true"><svg class="i" focusable="false">
+                                <use href="#i-code" />
+                            </svg></span>
+                        <div class="skill-group-text">
+                            <h3>Bahasa &amp; Framework</h3>
+                            <p>Pengembangan web: bahasa pemrograman, framework, dan library</p>
                         </div>
-                        <div class="skill-info">
-                            <p class="skill-name">HTML - 5</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
+                        <span class="skill-group-count">7 skill</span>
+                    </div>
+                    <!-- ubah --skill-percent sesuai kemampuan -->
+                    <div class="skill-list">
+                        <div class="skill-card wide" style="--skill-percent: 90%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                                        alt="HTML5 Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">HTML - 5</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-card wide" style="--skill-percent: 80%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                                        alt="CSS3 Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">CSS - 3</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-card" style="--skill-percent: 60%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                                        alt="JavaScript Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">60%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">JavaScript</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-card wide" style="--skill-percent: 80%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://www.svgrepo.com/show/374118/tailwind.svg" alt="Tailwind CSS Icon"
+                                        width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">Tailwind CSS</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-card" style="--skill-percent: 60%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+                                        alt="Bootstrap Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">60%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">Bootstrap</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-card" style="--skill-percent: 60%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+                                        alt="Next.js Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">60%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">Next.js</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skill-card" style="--skill-percent: 60%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg"
+                                        alt="Prisma Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">60%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">Prisma</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="skill-card wide" style="--skill-percent: 80%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-                                    alt="CSS3 Icon" width="28" height="28" loading="lazy" /></div><span
-                                class="skill-percent">80%</span>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-group-head">
+                        <span class="skill-group-icon" aria-hidden="true"><svg class="i" focusable="false">
+                                <use href="#i-palette" />
+                            </svg></span>
+                        <div class="skill-group-text">
+                            <h3>Desain Grafis</h3>
+                            <p>Software desain: UI/UX, ilustrasi, editing foto, dan konten visual</p>
                         </div>
-                        <div class="skill-info">
-                            <p class="skill-name">CSS - 3</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
+                        <span class="skill-group-count">5 skill</span>
+                    </div>
+                    <!-- ubah --skill-percent sesuai kemampuan -->
+                    <div class="skill-list">
+                        <div class="skill-card wide" style="--skill-percent: 90%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
+                                        alt="Figma Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">Figma</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="skill-card wide" style="--skill-percent: 80%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img
-                                    src="https://www.svgrepo.com/show/374118/tailwind.svg" alt="Tailwind CSS Icon"
-                                    width="28" height="28" loading="lazy" /></div><span class="skill-percent">80%</span>
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Tailwind CSS</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
+                        <div class="skill-card wide" style="--skill-percent: 90%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img src="./img/logo/canva.svg"
+                                        alt="Canva Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">Canva</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="skill-card" style="--skill-percent: 60%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                                    alt="JavaScript Icon" width="28" height="28" loading="lazy" /></div><span
-                                class="skill-percent">60%</span>
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">JavaScript</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
+                        <div class="skill-card" style="--skill-percent: 60%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg"
+                                        alt="Photoshop Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">60%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">Adobe Photoshop</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="skill-card" style="--skill-percent: 60%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
-                                    alt="Bootstrap Icon" width="28" height="28" loading="lazy" /></div><span
-                                class="skill-percent">60%</span>
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Bootstrap</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
+                        <div class="skill-card" style="--skill-percent: 70%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img
+                                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg"
+                                        alt="Illustrator Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">70%</span>
+                            </div>
+                            <div class="skill-info">
+                                <p class="skill-name">Adobe Illustrator</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="skill-card wide" style="--skill-percent: 90%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
-                                    alt="Figma Icon" width="28" height="28" loading="lazy" /></div><span
-                                class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Figma</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
+                        <div class="skill-card" style="--skill-percent: 70%">
+                            <div class="skill-top">
+                                <div class="skill-icon" aria-hidden="true"><img src="./img/logo/affinity-studio.svg"
+                                        alt="Affinity Studio Icon" width="28" height="28" loading="lazy" /></div><span
+                                    class="skill-percent">70%</span>
                             </div>
-                        </div>
-                    </div>
-                    <div class="skill-card" style="--skill-percent: 60%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg"
-                                    alt="Photoshop Icon" width="28" height="28" loading="lazy" /></div><span
-                                class="skill-percent">60%</span>
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Adobe Photoshop</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-card" style="--skill-percent: 70%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg"
-                                    alt="Illustrator Icon" width="28" height="28" loading="lazy" /></div><span
-                                class="skill-percent">70%</span>
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Adobe Illustrator</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-card" style="--skill-percent: 70%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img src="./img/logo/affinity-studio.svg"
-                                    alt="Affinity Studio Icon" width="28" height="28" loading="lazy" /></div><span
-                                class="skill-percent">70%</span>
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Affinity Studio</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-card wide" style="--skill-percent: 90%">
-                        <div class="skill-top">
-                            <div class="skill-icon" aria-hidden="true"><img src="./img/logo/canva.svg" alt="Canva Icon"
-                                    width="28" height="28" loading="lazy" /></div><span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-info">
-                            <p class="skill-name">Canva</p>
-                            <div class="skill-bar-container">
-                                <div class="skill-bar"></div>
+                            <div class="skill-info">
+                                <p class="skill-name">Affinity Studio</p>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -642,35 +800,175 @@
                             alt="Halaman data buku Website Perpustakaan" loading="lazy" decoding="async" />
                         <div class="gallery-item-overlay">Website Perpustakaan</div>
                     </article>
+
                     <article class="gallery-item" data-category="banner" tabindex="0"
                         aria-label="Desain Banner 1: perbesar gambar">
-                        <img src="./img/desain/banner-1.svg" alt="Desain Banner 1" loading="lazy" decoding="async" />
-                        <div class="gallery-item-overlay">Desain Banner 1</div>
+                        <img src="./img/desain/Banner 7x2m.jpg" alt="Desain Banner 1" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Banner Kegiatan PTA 2026</div>
                     </article>
                     <article class="gallery-item" data-category="banner" tabindex="0"
                         aria-label="Desain Banner 2: perbesar gambar">
-                        <img src="./img/desain/banner-2.svg" alt="Desain Banner 2" loading="lazy" decoding="async" />
-                        <div class="gallery-item-overlay">Desain Banner 2</div>
+                        <img src="./img/desain/Salinan dari Banner_20240818_180144_0000.png" alt="Desain Banner 2"
+                            loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Banner Sholawatan</div>
                     </article>
+                    <article class="gallery-item" data-category="banner" tabindex="0"
+                        aria-label="Desain Banner 2: perbesar gambar">
+                        <img src="./img/desain/png_20220728_134342_0000.png" alt="Desain Banner 2" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Banner Kegiatan PTA 2022</div>
+                    </article>
+                    <article class="gallery-item" data-category="banner" tabindex="0"
+                        aria-label="Desain Banner 2: perbesar gambar">
+                        <img src="./img/desain/Banner Halal bi Halal 1.png" alt="Desain Banner 2" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Banner Banner Halal bi Halal</div>
+                    </article>
+                    <article class="gallery-item" data-category="banner" tabindex="0"
+                        aria-label="Desain Banner 2: perbesar gambar">
+                        <img src="./img/desain/Benner Tasyakuran.png" alt="Desain Banner 2" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Banner Banner Tasyakuran</div>
+                    </article>
+                    <article class="gallery-item" data-category="banner" tabindex="0"
+                        aria-label="Desain Banner 2: perbesar gambar">
+                        <img src="./img/desain/Benner.png" alt="Desain Banner 2" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Banner Banner PTA 2025</div>
+                    </article>
+                    <article class="gallery-item" data-category="banner" tabindex="0"
+                        aria-label="Desain Banner 2: perbesar gambar">
+                        <img src="./img/desain/Coo.png" alt="Desain Banner 2" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Banner Banner PTA 2022</div>
+                    </article>
+                    <article class="gallery-item" data-category="banner" tabindex="0"
+                        aria-label="Desain Banner 2: perbesar gambar">
+                        <img src="./img/desain/Biru Modern Spanduk Tabligh Akbar Peringatan Maulid Nabi Muhammad SAW.png"
+                            alt="Desain Banner 2" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Spanduk Tabligh Akbar Peringatan Maulid Nabi Muhammad SAW
+                        </div>
+                    </article>
+
                     <article class="gallery-item is-poster" data-category="poster" tabindex="0"
                         aria-label="Desain Poster 1: perbesar gambar">
-                        <img src="./img/desain/poster-1.svg" alt="Desain Poster 1" loading="lazy" decoding="async" />
-                        <div class="gallery-item-overlay">Desain Poster 1</div>
+                        <img src="./img/desain/Poster.png" alt="Desain Poster 1" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Barong</div>
                     </article>
                     <article class="gallery-item is-poster" data-category="poster" tabindex="0"
                         aria-label="Desain Poster 2: perbesar gambar">
-                        <img src="./img/desain/poster-2.svg" alt="Desain Poster 2" loading="lazy" decoding="async" />
-                        <div class="gallery-item-overlay">Desain Poster 2</div>
+                        <img src="./img/desain/Poster Hari Pramuka Ke-65.png" alt="Desain Poster 2" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Hari Pramuka ke-65</div>
                     </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Poster 17 Agustus.png" alt="Desain Poster 3" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster 17 Agustus 2026</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Maulid nabi.png" alt="Desain Poster 3" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Maulid Nabi</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Malam Nuzulul quran.png" alt="Desain Poster 3" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Malam Nuzulul Quran</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Artboard15.png" alt="Desain Poster 3" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Official Roster</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Match day PMPL ID 2026.png" alt="Desain Poster 3" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Match day PMPL ID 2026</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Match result.png" alt="Desain Poster 3" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Match result</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Player 4.png" alt="Desain Poster 3" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Player</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Pamflet Joki.png" alt="Desain Poster 3" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Joki</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Pamflet Lomba Mancing.png" alt="Desain Poster 3" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Lomba Mancing</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Poster Lomba Memancing.png" alt="Desain Poster 3" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Lomba Mancing</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Poster Sholawatan_20240815_200329_0000.png" alt="Desain Poster 3"
+                            loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Sholawatan</div>
+                    </article>
+                    <article class="gallery-item is-poster" data-category="poster" tabindex="0"
+                        aria-label="Desain Poster 3: perbesar gambar">
+                        <img src="./img/desain/Cungkingan Nobar.png" alt="Desain Poster 3" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Poster Nobar</div>
+                    </article>
+
                     <article class="gallery-item" data-category="lainnya" tabindex="0"
                         aria-label="Desain Lainnya 1: perbesar gambar">
-                        <img src="./img/desain/lainnya-1.svg" alt="Desain Lainnya 1" loading="lazy" decoding="async" />
-                        <div class="gallery-item-overlay">Desain Lainnya 1</div>
+                        <img src="./img/desain/Card3.png" alt="Desain Lainnya 1" loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain id card</div>
                     </article>
                     <article class="gallery-item" data-category="lainnya" tabindex="0"
                         aria-label="Desain Lainnya 2: perbesar gambar">
-                        <img src="./img/desain/lainnya-2.svg" alt="Desain Lainnya 2" loading="lazy" decoding="async" />
-                        <div class="gallery-item-overlay">Desain Lainnya 2</div>
+                        <img src="./img/desain/Polo T-Shirt Long Sleeve Mockup 1.png" alt="Desain Lainnya 2"
+                            loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Polo T-Shirt</div>
+                    </article>
+                    <article class="gallery-item" data-category="lainnya" tabindex="0"
+                        aria-label="Desain Lainnya 2: perbesar gambar">
+                        <img src="./img/desain/PDL TRPL Kelas D.png" alt="Desain Lainnya 2" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain PDL</div>
+                    </article>
+                    <article class="gallery-item" data-category="lainnya" tabindex="0"
+                        aria-label="Desain Lainnya 2: perbesar gambar">
+                        <img src="./img/desain/Mockup Baju Pramuka.png" alt="Desain Lainnya 2" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Baju Pramuka</div>
+                    </article>
+                    <article class="gallery-item" data-category="lainnya" tabindex="0"
+                        aria-label="Desain Lainnya 2: perbesar gambar">
+                        <img src="./img/desain/Logo Pemuda Cungkingan.png" alt="Desain Lainnya 2" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Kaos Pemuda</div>
+                    </article>
+                    <article class="gallery-item" data-category="lainnya" tabindex="0"
+                        aria-label="Desain Lainnya 2: perbesar gambar">
+                        <img src="./img/desain/Mockup Polo Hitam-Navy LASKENDARI.png" alt="Desain Lainnya 2"
+                            loading="lazy" decoding="async" />
+                        <div class="gallery-item-overlay">Desain Kaos Pramuka</div>
+                    </article>
+                    <article class="gallery-item" data-category="lainnya" tabindex="0"
+                        aria-label="Desain Lainnya 2: perbesar gambar">
+                        <img src="./img/desain/Screenshot 2026-11-07 171857.png" alt="Desain Lainnya 2" loading="lazy"
+                            decoding="async" />
+                        <div class="gallery-item-overlay">Desain Jersey</div>
                     </article>
                 </div>
             </div>
@@ -681,8 +979,7 @@
                 <h2 class="section-title">Contact <span class="highlight">Me</span></h2>
                 <div class="contact-wrapper">
                     <aside class="contact-info" aria-label="Contact Info">
-                        <h3 class="logo-text"><img class="logo-img" src="./img/Techdesain 2.png"
-                                alt="TechDesain" />TechDesain</h3>
+                        <h3 class="logo-text"><img class="logo-img" src="./img/Viscrafia.png" alt="TechDesain" /></h3>
                         <p>Saya adalah seorang Frontend Developer dengan pengalaman dalam mendesain berbagai template
                             website serta mengembangkan website menggunakan Laravel. Saya juga memiliki pengalaman
                             bekerja dalam tim melalui program Project Based Learning (PBL), di mana saya terlibat
